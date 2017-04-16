@@ -15,3 +15,5 @@ OS name: "linux", version: "4.4.41-36.55.amzn1.x86_64", arch: "amd64", family: "
 # Dependencies
  * Java >=1.7 (AWS images comes with java-1.7.0-openjdk preinstalled)
  * [Apache Maven](http://maven.apache.org), can be installed on AWS as described [here](https://gist.github.com/sebsto/19b99f1fa1f32cae5d00).
+ * [coal-sds](https://github.com/capstone-coal/coal-sds), install this into /usr/local
+ * 
