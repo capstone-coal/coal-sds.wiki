@@ -37,6 +37,7 @@ The above files are already configured ready for deployment, so now you can star
 $ cd /usr/local/coal-sds-deploy/filemgr/bin
 $ ./filemgr start
 ```
+You may need to kill whichever process is running on port 9000 before this command will execute successfully otherwise you will encounter a _java.net.BindException: Address already in use (Bind failed)_ 
 
 ## Rebase
 What have we configured?
