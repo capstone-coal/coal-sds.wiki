@@ -30,4 +30,18 @@ Generally speaking, information on OODT File Management can be found [here](http
 Important files associated with the file manager include 
  * [filemgr.properties](https://github.com/capstone-coal/coal-sds/blob/master/filemgr/src/main/resources/etc/filemgr.properties) - basic properties for the file management service,
  * [product-types.xml](https://github.com/capstone-coal/coal-sds/blob/master/filemgr/src/main/resources/policy/oodt/product-types.xml) - XML descriptor for the type of files and metadata extraction functionality you wish to associate with the file management service.
-The above files are already configured ready for deployment, so now you can move on to 
+The above files are already configured ready for deployment, so now you can start the filemgr service so that it (re-)reads the filemgr.properties and product-types.xml.
+
+## Start the Filemgr Service
+```
+$ cd /usr/local/coal-sds-deploy/filemgr/bin
+$ ./filemgr start
+```
+
+## Rebase
+What have we configured?
+
+ * A place to store your catalog, i.e. the database of metadata.
+ * A place to store your ingested files, i.e. the repository.
+ * The location of your policy directory for product specifications.
+ * Your mime-types configuration file for file recognition.
