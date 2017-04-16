@@ -1,5 +1,5 @@
 # Introduction
-This wiki entry provides a guide for running coal-sds as an end-to-end science data system.
+This wiki entry provides a guide for running coal-sds as an end-to-end science data system. Note, to execute various commands, you may need to be _root_.
 
 # Prerequisite(s)
 Please ensure you have all of the [prerequisite software](https://github.com/capstone-coal/coal-sds/wiki/AWS-Environment) installed. In particular, you should now have an **unpacked coal-sds deployment** available on your filesystem at ```/usr/local/coal-sds-deploy```. The following documentation assumes you have executed a ```cd``` into that directory. The unpackaged coal-sds contents will look as follows
@@ -45,3 +45,7 @@ What have we configured?
  * A place to store your ingested files, i.e. the repository.
  * The location of your policy directory for product specifications.
  * Your mime-types configuration file for file recognition.
+
+Now is a good time to read about exactly [how coal-sds metadata is collected](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide#OODTFilemgrUserGuide-Howmetadataiscollected?).
+
+# 
