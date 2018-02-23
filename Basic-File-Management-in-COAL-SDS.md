@@ -105,3 +105,4 @@ $ ./query-tool --url http://localhost:9000 --sql -query 'SELECT * FROM GenericFi
 The output should provide information on the product you just ingested.
 
 # Conclusion
+The above is an extremely basic, highly manual method for utilizing the File Management services offered by COAL-SDS. COAL-SDS is much more comprehensive than this. It is capable of enabling us to automate the generation and maintenance of a metadata-rich product catalog, automate staging of data products by acquiring then from remote resources such as AWS s3, FTP and other places, and even automating the generation of pycoal tasks via workflow executions. Basic File Management is literally the VERY beginning of the COAL-SDS system.
