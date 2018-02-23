@@ -98,3 +98,10 @@ You can now also look at this within the File Management portion of the OPSUI we
 Now let's query the catalog to see if we can obtain some information on the ingested product.
 
 ## Querying the Catalog
+You should already be in ```/usr/local/coal-sds-deploy/filemgr/bin```, so just execute the following
+```
+$ ./query-tool --url http://localhost:9000 --sql -query 'SELECT * FROM GenericFile'
+```
+The output should provide information on the product you just ingested.
+
+# Conclusion
