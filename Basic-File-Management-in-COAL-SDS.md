@@ -30,14 +30,25 @@ Generally speaking, information on OODT File Management can be found [here](http
 Important files associated with the file manager include 
  * [filemgr.properties](https://github.com/capstone-coal/coal-sds/blob/master/filemgr/src/main/resources/etc/filemgr.properties) - basic properties for the file management service,
  * [product-types.xml](https://github.com/capstone-coal/coal-sds/blob/master/filemgr/src/main/resources/policy/oodt/product-types.xml) - XML descriptor for the type of files and metadata extraction functionality you wish to associate with the file management service.
-The above files are already configured ready for deployment, so now you can start the filemgr service so that it (re-)reads the filemgr.properties and product-types.xml.
 
-## Start the Filemgr Service
+The above files are already configured ready for deployment, so once you have deployed the COAL from source (as described above) you can start the filemgr service so that it (re-)reads the filemgr.properties and product-types.xml.
+
+## Start the COAL-SDS Services
+In additional to File Management, the COAL-SDS provides a number of other services. WIthout getting into what they are right now, we will start the _entire_ SDS right now and only use the File Management portion for the time being. Execute the following commands
 ```
-$ cd /usr/local/coal-sds-deploy/filemgr/bin
-$ ./filemgr start
+$ cd /usr/local/coal-sds-deploy/bin
+$ ./oodt start
 ```
-You may need to kill whichever process is running on port 9000 before this command will execute successfully otherwise you will encounter a _java.net.BindException: Address already in use (Bind failed)_ 
+[As explained in the OODT documentation](https://cwiki.apache.org/confluence/display/OODT/RADiX+Powered+By+OODT#RADiXPoweredByOODT-TheCommands) (see NOTE 2) after you launch oodt, you may observe the following output:
+```
+Using CLASSPATH:      
+-e Starting OODT File Manager [  Failed  ]
+-e Starting OODT Resource Manager [  Failed  ]
+-e Starting OODT Workflow Manager [  Failed  ]
+```
+Don't be confused. In order to see whether the oodt is running, open a browser to **http://localhost:8080/opsui**. Click on **PCS Status** link to get detailed information about running processes. A green arrow indicates that the corresponding process runs correctly.
+![](https://cwiki.apache.org/confluence/download/attachments/26117070/Screen%20Shot%202014-11-02%20at%203.07.46%20PM.png?version=1&modificationDate=1414969702000&api=v2)
+You may also need to kill whichever process is running on port 9000 before this command will execute successfully otherwise you will encounter a _java.net.BindException: Address already in use (Bind failed)_ 
 
 ## Rebase
 What have we configured?
