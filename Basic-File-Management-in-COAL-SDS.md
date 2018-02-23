@@ -24,7 +24,7 @@ drwxr-xr-x  8 root root 4096 Apr 16 02:12 workflow
 
 # File Management
 ## OODT Documentation
-Generally speaking, information on OODT File Management can be found [here](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide). 
+Generally speaking, information on OODT File Management can be found [here](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide). For the purpose of making this specific to COAL-SDS however, below provides a blueprint for basic file management within the SDS infrastructure.
 
 ## Important Configuration Files
 Important files associated with the file manager include 
