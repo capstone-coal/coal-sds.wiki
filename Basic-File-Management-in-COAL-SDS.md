@@ -48,16 +48,53 @@ Using CLASSPATH:
 ```
 Don't be confused. In order to see whether the oodt is running, open a browser to **http://localhost:8080/opsui**. Click on **PCS Status** link to get detailed information about running processes. A green arrow indicates that the corresponding process runs correctly.
 ![](https://cwiki.apache.org/confluence/download/attachments/26117070/Screen%20Shot%202014-11-02%20at%203.07.46%20PM.png?version=1&modificationDate=1414969702000&api=v2)
+
 You may also need to kill whichever process is running on port 9000 before this command will execute successfully otherwise you will encounter a _java.net.BindException: Address already in use (Bind failed)_ 
 
 ## Rebase
-What have we configured?
+What have we done above?
 
- * A place to store your catalog, i.e. the database of metadata.
- * A place to store your ingested files, i.e. the repository.
- * The location of your policy directory for product specifications.
- * Your mime-types configuration file for file recognition.
+Well... we've defined and configured
+ * A place to store the COAL catalog, i.e. the database of metadata.
+ * A place to store ingested files, i.e. the repository.
+ * The location of your policy directory for pycoal product specifications.
+ * Your mime-types configuration file for pycoal product recognition.
 
-Now is a good time to read about exactly [how coal-sds metadata is collected](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide#OODTFilemgrUserGuide-Howmetadataiscollected?).
+If you really want, now is a good time to read about exactly [how coal-sds metadata is collected](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide#OODTFilemgrUserGuide-Howmetadataiscollected?). Otherwise, continue as follows and we will ingest some files and then query the catalog.
 
-# 
+## File Ingest
+If you have read the [OODT File Management User Guide](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide) you will already know that there are a number of ways to ingest products intp the Catalog. Using COAL-SDS, follow the directions below to manually ingest your first COAL product.
+
+### Stage some COAL Data
+If you have run the pycoal [tests](https://github.com/capstone-coal/pycoal#tests) or [examples](https://github.com/capstone-coal/pycoal/tree/master/examples) you must have some COAL products lying around. Transfer them into a staging directory such that we can locate them and ingest them into the Catalog. Ensure that you copy them into the correct **data/staging** directory in order to keep the data workflow consistent, tidy and structured.
+```
+$ cp /path/to/ang20150420t182050_corr_v1e_img.hdr /usr/local/coal-sds-deploy/data/staging/
+```
+Now create a _metadata_ file (notice the .met suffix below) to accompany the product we have staged above. Ensure that the _metadata_ file resides within the same staging directory.
+```
+touch /usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr.met
+```
+Now add the below VERY basic metadata to the metadata file
+```
+<cas:metadata xmlns:cas="http://oodt.jpl.nasa.gov/1.0/cas">
+</cas:metadata>
+```
+We are now ready to progress to ingesting some data!
+
+### File Ingestion
+Assuming that the File Manager service is up and running, from within execute the following commands 
+```
+$ cd /usr/local/coal-sds-deploy/filemgr/bin
+$ ./filemgr-client --operation --ingestProduct --productName ang20150420t182050_corr_v1e_img.hdr --productStructure Flat --productTypeName GenericFile --metadataFile file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr.met --refs file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr
+```
+For details on what the above means, you should read the [OODT File Management User Guide](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide).
+
+If all goes well you should see some logging in the terminal and the following output
+```
+...
+INFO: Successful ingest of product: [/usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr]
+```
+You can now also look at this within the File Management portion of the OPSUI web application at **http://localhost:8080/opsui**
+Now let's query the catalog to see if we can obtain some information on the ingested product.
+
+## Querying the Catalog
