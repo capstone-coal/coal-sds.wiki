@@ -85,7 +85,7 @@ We are now ready to progress to ingesting some data!
 Assuming that the File Manager service is up and running, from within execute the following commands 
 ```
 $ cd /usr/local/coal-sds-deploy/filemgr/bin
-$ ./filemgr-client --operation --ingestProduct --productName ang20150420t182050_corr_v1e_img.hdr --productStructure Flat --productTypeName GenericFile --metadataFile file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr.met --refs file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr
+$ ./filemgr-client --operation --ingestProduct --productName ang20150420t182050_corr_v1e_img.hdr --productStructure Flat --productTypeName GenericFile --metadataFile file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr.met --refs file:///usr/local/coal-sds-deploy/data/staging/ang20150420t182050_corr_v1e_img.hdr --url http://localhost:9000
 ```
 For details on what the above means, you should read the [OODT File Management User Guide](https://cwiki.apache.org/confluence/display/OODT/OODT+Filemgr+User+Guide).
 
