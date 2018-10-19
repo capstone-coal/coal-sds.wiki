@@ -29,8 +29,31 @@ Once the OODT has been started, navigate to the bin folder in the crawler direct
 ```
 $ cd usr/local/coal-sds-deploy/crawler/bin
 ```
-Then, run the command to execute the daemon that will monitor the `/usr/local/coal-sds-deploy/data/staging` and continuously extract metadata according to the daemon wait-time specified by the config `-dw <seconds>` .
+## Running the Crawler as a Daemon Process
+
+Then, run the following command to execute the daemon (running on port 9003) that will monitor (every 2 seconds) the ```/usr/local/coal-sds-deploy/data/staging``` and do the following upon detection of new staging data
+1. Execute the [TikaCmdLineMetExtractor](https://github.com/apache/oodt/blob/master/metadata/src/main/java/org/apache/oodt/cas/metadata/extractors/TikaCmdLineMetExtractor.java) which uses Apache Tika to extract metadata from whatever it finds.
+1. Ingests the file into the File Manager running on http://localhost:9000
+1. Upon successful ingestion moves the staging file to ```data/archive``` and deletes the original data file from ```data/staging```
+1. Upon unsuccessful ingestion moves the staging file out of ```data/staging``` into ```data/failure```
 ```
-$ ./crawler_launcher --filemgrUrl http://localhost:9000 --operation --launchMetCrawler --clientTransferer org.apache.oodt.cas.filemgr.datatransfer.InPlaceDataTransferFactory --productPath /usr/local/coal-sds-deploy/data/staging --metExtractor org.apache.oodt.cas.metadata.extractors.TikaCmdLineMetExtractor --metExtractorConfig /usr/local/coal-sds-deploy/data/met/tika.conf --daemonPort 8000 -dw 60
+./crawlctl
 ```
-Visit `http://localhost:8080/opsui/status` to view the ingested metadata.
+That's it...
+
+Actually, the above script is merely wrapping the following execution
+```
+./crawler_launcher --filemgrUrl http://localhost:9000 \
+  --operation --launchMetCrawler \
+  --clientTransferer org.apache.oodt.cas.filemgr.datatransfer.LocalDataTransferFactory \
+  --productPath /usr/local/coal-sds-deploy/data/staging \
+  --metExtractor org.apache.oodt.cas.metadata.extractors.TikaCmdLineMetExtractor \
+  --metExtractorConfig /usr/local/coal-sds-deploy/data/met/tika.conf \
+  --failureDir /usr/local/coal-sds-deploy/data/failure \
+  --daemonPort 9003 \
+  --daemonWait 2 \
+  --successDir /usr/local/coal-sds-deploy/data/archive \
+  --actionIds DeleteDataFile
+```
+
+In order to see the above workflow in action... visit ```http://localhost:8080/opsui/status``` to view the ingested metadata.
