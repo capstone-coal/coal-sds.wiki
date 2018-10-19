@@ -1,5 +1,5 @@
 # Introduction 
-This wiki entry provides a guide for setting up a daemon to monitor the data/staging folder and to extract metadata. 
+This wiki entry provides a guide for setting up a daemon to monitor the ```data/staging``` folder for incoming data, upon detection of new data the crawler module will kick in and run a metadata extraction task in order to generate client-side metadata before sending all of that to the File Manager to be ingested. 
 
 # Prerequisite(s)
 Please ensure you have all of the [prerequisite software](https://github.com/capstone-coal/coal-sds/wiki/AWS-Environment) installed. In particular, you should now have an **unpacked coal-sds deployment** available on your filesystem at ```/usr/local/coal-sds-deploy```. The following documentation assumes you have executed a ```cd``` into that directory. The unpackaged coal-sds contents will look as follows
