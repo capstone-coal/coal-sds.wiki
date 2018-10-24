@@ -27,7 +27,7 @@ Starting the process can be found [here](https://github.com/capstone-coal/coal-s
 
 Once the OODT has been started, navigate to the bin folder in the crawler directory:
 ```
-$ cd usr/local/coal-sds-deploy/crawler/bin
+$ cd /usr/local/coal-sds-deploy/crawler/bin
 ```
 ## Running the Crawler as a Daemon Process
 
