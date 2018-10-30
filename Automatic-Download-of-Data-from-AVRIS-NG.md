@@ -5,7 +5,7 @@ This wiki entry provides a guide for automatically downloading data from the AVR
 Currently this python script is for Python version 2.7; this must be installed. 
 The user also needs to edit the script to identify which location the data should be downloaded to on the user's computer. The value of the ```ddir``` variable, currently ```ddir='/Users'```, should be changed to the local path the user wants the files downloaded to.
 
-#Running the Script and Downloading the Data
+# Running the Script and Downloading the Data
 To run the script, navigate to the folder the script is in: crawler/src/main/resources/bin
 ```$ cd /coal-sds/crawler/src/main/resources/bin```
 Run the script
