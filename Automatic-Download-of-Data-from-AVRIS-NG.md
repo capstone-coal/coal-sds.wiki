@@ -7,12 +7,9 @@ The user also needs to edit the script to identify which location the data shoul
 
 # Running the Script and Downloading the Data
 To run the script, navigate to the folder the script is in: crawler/src/main/resources/bin
-
 ```$ cd /coal-sds/crawler/src/main/resources/bin```
 
 Run the script
-
 ```$ python ./RetrieveAVRISNGData.py```
-
 
 Follow the command-line prompts to navigate to the directory you wish to download, then let it run and download to completion.
