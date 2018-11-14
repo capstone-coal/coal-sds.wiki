@@ -1,5 +1,5 @@
 # Introduction
-This wiki entry provides a guide for automatically downloading data from the AVRIS-NG portal, which includes flight-line images that can can be analyzed by pycoal to identify impacts of coal mining. Upon selecting the directory from which the user wants to download the data and images from, all sub-directories and respective files will be downloaded locally to the user's computer.
+This wiki entry provides a guide for automatically downloading data from the AVRIS-NG portal, which includes flight line images that can can be analyzed by pycoal to identify impacts of coal mining. Upon selecting the flight-line directory from which the user wants to download the data and images from, all sub-directories and respective files will be downloaded locally to the user's computer.
 
 # Prerequisite(s)
 Currently this python script is for Python version 2.7; this must be installed.
@@ -11,9 +11,8 @@ To run the script, navigate to the folder the script is in: crawler/src/main/res
 
 ```$ cd /coal-sds/crawler/src/main/resources/bin```
 
-Run the script:
+Run the script with the name of the flight line you wish to download data for:
 
-```$ python ./RetrieveAVRISNGData.py```
+```$ python ./RetrieveAVRISNGData.py name-of-flight-line```
 
-
-Follow the command-line prompts to navigate to the directory you wish to download, then let it run and download to completion.
+The script will find the respective folder on the AVIRIS FTP site and download the respective imagery files within it to your local computer.
